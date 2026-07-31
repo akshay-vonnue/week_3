@@ -1,0 +1,39 @@
+/* about page */
+.about-main{
+    text-align: center;
+    min-height: min-content;
+}
+
+.phone-link{
+    color: white;
+}
+
+/* service */
+
+.search-service{
+    display: flex;
+}
+
+.highlight{
+    background-color: aqua;
+}
+
+.filter-hide{
+    display: none;
+}
+
+.no-match-service-template{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.no-result-found{
+    display: none;
+}
+
+.no-result-found-decoration{
+    color: white;
+    text-align: center;
+}
