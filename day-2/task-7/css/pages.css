@@ -37,3 +37,21 @@
     color: white;
     text-align: center;
 }
+
+/* about */
+
+.scroll-progress{
+    --progess :0;
+    height: 6px;
+    width: var(--progess);
+    background-color: yellowgreen;
+}
+
+.back-to-top-button{
+    display: none;
+    margin-bottom: 1rem;
+    position: fixed;
+    right: 2em;
+    bottom: 10em;
+    border: 0.5px solid yellowgreen ;
+}
