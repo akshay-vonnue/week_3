@@ -1,0 +1,76 @@
+.detail{
+    overflow: hidden;
+    max-height: 0px;
+    transition: max-height 1s linear ;
+}
+
+.accordion{
+    background-color: red;
+    margin: 2rem;
+}
+
+
+/* input[type="checkbox"]{
+    display: none;
+} */
+
+.expand-accordion{
+    max-height: 100px;
+}
+
+/* input[type="checkbox"]:checked ~ .detail{
+    /* display: block; */
+    /* max-height: 100px; */
+/* }  */
+
+.panel1{
+    display: none;
+}
+
+.panel2{
+    display: none;
+}
+
+#radio-1:checked  ~ .panel1{
+    display: block;
+}
+
+#radio-2:checked ~ .panel2{
+    display: block;
+}
+
+input[type=radio] {
+    display: none;
+}
+
+.fivestar{
+    display: flex;
+}
+
+.fivestar > label::before{
+    content: '\2606';
+}
+
+input[type=radio]:checked ~ label::before{
+    content: '\2605';
+}
+
+.star-1{
+    order: 5;
+}
+
+.star-2{
+    order: 4;
+}
+
+.star-3{
+    order: 3;
+}
+
+.star-4{
+    order: 2;
+}
+
+.star-5{
+    order: 1;
+}
