@@ -126,17 +126,46 @@
 
 // ################# BIND ALL ####################
 
-const person = {
-    name:'akshay',
-    greet:()=>{
-        console.log(`good mrng ${this.name} from bind`)
-    },
-    wish:()=>{
-        console.log(`wish you luck ! ${this.name}`)
+// const person = {
+//     name:'akshay',
+//     greet(){
+//         console.log(`good mrng ${this.name} from bind`)
+//     },
+//     wish(){
+//         console.log(`wish you luck ! ${this.name}`)
+//     }
+// }
+
+// const a = person.greet
+// a()
+
+// bindAll(person,'greet','wish')
+// const a2 = person.greet
+// a2()
+
+// function bindAll(obj,...args){
+//     args.forEach(method =>{
+//         if(typeof obj[method] === 'function'){
+//             obj[method]  = obj[method].bind(obj)
+//         }
+//     })
+// }
+
+
+
+// #################### ARROW CLASS FIELDS LOSING THEIR CONTEXT ####################
+
+class Animal{
+    name = "animal";
+
+    run = ()=>{
+        setTimeout(()=>{
+            console.log(`running ${this.name}`)
+        },1000)
     }
 }
 
-function bindAll(obj){
-    person.bind()
-}
-
+const cat = new Animal()
+let dog = cat.run
+dog()
+console.log(Object.getPrototypeOf(cat))
