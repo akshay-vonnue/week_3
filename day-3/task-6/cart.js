@@ -28,6 +28,8 @@ let product = [
 
 let cart = []
 
+let cartHistory = []
+
 let priceElement = document.querySelector(".price")
 let productList = document.querySelector(".product-list");
 let cartList = document.querySelector(".cart-list")
@@ -56,7 +58,7 @@ class Cart{
         this.product = product
         this.cart = cart
         this.observers = []
-        this.priceSum = 100
+        this.priceSum = 0
     }
 
     idDiscountApplied = false;
@@ -103,8 +105,7 @@ class Cart{
     addToCart(item){
         let isNew = true;
         console.log('addtoCart called')
-
-        this.notifyObservers()
+        console.log(`history:`,cartHistory)
 
         const quantityUpdatedCart = this.cart.map(cartItem=>{
             console.log(cartItem)
@@ -118,6 +119,7 @@ class Cart{
         })
         
         if(isNew){
+            this.notifyObservers()
             return new Cart(product,[...this.cart,{
                 id: cart.length === 0 ? 0 : cart[cart.length - 1].cardId + 1,
                 productId:item.id,
@@ -126,6 +128,7 @@ class Cart{
                 quantity:1,
             }])
         }else{
+            this.notifyObservers()
             return new Cart(product,quantityUpdatedCart)
         }
     }
@@ -140,6 +143,7 @@ class Cart{
         // console.log(`cart inside remove:`,cart)  
         // this.getTotal()
         // return new Cart(this.product,this.cart)
+        console.log(`history:`,cartHistory)
         this.notifyObservers()
         console.log('breakpoint')
         console.log("filtered cart:",this.cart.filter((item)=> {
@@ -181,6 +185,9 @@ class Cart{
 // console.log(productList)
 
 let cartInstance = new Cart(product,cart)
+cartHistory.push(cartInstance)
+console.log("first:",cartHistory)
+
 cartInstance.addObserver(display)
 
 product.forEach((item)=>{
@@ -200,9 +207,11 @@ product.forEach((item)=>{
     // add button
     button.addEventListener('click',()=>{
         console.log("cart 1",cartInstance)
+        console.log(`history:`,cartHistory)
 
 
         let cartInstance2 = cartInstance.addToCart(item)
+        cartHistory.push(cartInstance2)
 
         renderCart(cartInstance2)
         cartInstance2.getTotal()
@@ -252,6 +261,7 @@ document.querySelector(".apply-button").addEventListener('click',()=>{
 
 function renderCart(cartObject){
     console.log('renderobject:',cartObject)
+    console.log('card-object',cartObject.cart)
 
 
 
@@ -259,6 +269,7 @@ function renderCart(cartObject){
     cartList.replaceChildren()
 
     cartObject.cart.forEach((cartItem)=>{
+
         console.log("hi,",cartItem)
         let d = document.createElement('div');
         d.innerText = 1
@@ -275,6 +286,7 @@ function renderCart(cartObject){
             console.log(cartObject)
 
             cartInstance = cartObject.removeFromCart(cartItem.productId)
+            cartHistory.push(cartInstance)
             renderCart(cartInstance)
             console.log('going to call newcart.gettotal() with cart:',cartInstance.cart)
             cartInstance.getTotal()
@@ -325,6 +337,12 @@ function renderCart(cartObject){
         
         cartList.appendChild(li)
     })
+    cartObject.getTotal()
 }
 
-
+ let i = cartHistory.length;
+document.querySelector(".undo-button").addEventListener('click',()=>{
+    console.log("cart?",cartHistory)
+    console.log("cart history:",cartHistory.length)
+    renderCart(cartHistory[i--])
+})
