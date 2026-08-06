@@ -43,6 +43,7 @@ function renderColumn(list,column){
         div.classList.add("list")
         div.innerText = item.title
         div.setAttribute("draggable",true)
+        div.setAttribute("tabindex",`0`)
         div.setAttribute("id",item.id)
         div.addEventListener('dragstart',(e)=>{
             console.log('list id:',item.id)
@@ -51,7 +52,37 @@ function renderColumn(list,column){
             console.log("data transferred:",e.dataTransfer.getData("text/plain"))
             console.log('dragstart')
         })
-        column.appendChild(div)
+
+        console.log("appending column:",column.appendChild(div))
+
+        console.log("item's parent element:",div.parentElement.id)
+
+        div.addEventListener('keydown',(e)=>{
+        if(e.key == 'ArrowRight'){
+            if(div.parentElement.id === 'todo'){
+                console.log("todoitem -> progress")
+                console.log(div.id)
+                let selectedTodoItem = todoList.find((todoItem) =>todoItem.id === Number(div.id));
+                console.log(selectedTodoItem)
+                progressList.push(selectedTodoItem)
+                todoList.splice(todoList.indexOf(selectedTodoItem),1)
+
+                renderColumn(todoList,todoRenderer)
+                renderColumn(progressList,inProgressRenderer)
+            }   
+
+            else if(div.parentElement.id === 'progress'){
+                console.log("progressitem -> doneItem")
+                console.log(item.id)
+                let selectedProgressItem = progressList.find((progressItem)=>progressItem.id === Number(div.id))
+                console.log(selectedProgressItem)
+                doneList.push(selectedProgressItem)
+                progressList.splice(progressList.indexOf(selectedProgressItem),1)
+
+                renderColumn(progressList,inProgressRenderer)
+                renderColumn(doneList,doneRenderer)
+            }   
+        }})
     })
 }
 
@@ -246,3 +277,34 @@ document.querySelector(".done-delete").addEventListener('click',(e)=>{
     doneList.pop()
     renderColumn(doneList,doneRenderer)
 })
+
+// document.querySelectorAll('.list').forEach((item)=>{
+//     item.addEventListener('keydown',(e)=>{
+//         if(e.key == 'ArrowRight'){
+//             console.log('pressed arrow right')
+//             if(item.parentElement.id === 'todo'){
+//                 console.log(item.id)
+//                 let todoItem = todoList.find((todoItem) =>todoItem.id === Number(item.id));
+//                 console.log(todoItem)
+//                 progressList.push(todoItem)
+//                 todoList.splice(todoList.indexOf(todoItem),1)
+
+//                 renderColumn(todoList,todoRenderer)
+//                 renderColumn(progressList,inProgressRenderer)
+//             }
+//         }
+//         // if(e.key == 'ArrowRight'){
+//         //     console.log('pressed arrow right')
+//         //     if(item.parentElement.id === 'todo'){
+//         //         console.log(item.id)
+//         //         let todoItem = todoList.find((todoItem) =>todoItem.id === Number(item.id));
+//         //         console.log(todoItem)
+//         //         progressList.push(todoItem)
+//         //         todoList.splice(todoList.indexOf(todoItem),1)
+
+//         //         renderColumn(todoList,todoRenderer)
+//         //         renderColumn(progressList,inProgressRenderer)
+//         //     }
+//         // }
+//     })
+// })
