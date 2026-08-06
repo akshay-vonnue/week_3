@@ -34,6 +34,24 @@ let priceElement = document.querySelector(".price")
 let productList = document.querySelector(".product-list");
 let cartList = document.querySelector(".cart-list")
 
+function saveToStorage(){
+    console.log("saved to storage")
+    let stringifiedObject = JSON.stringify(cartHistory)
+    localStorage.setItem('cartHistory',stringifiedObject);
+}
+
+function fetchHistory(){
+    let history = localStorage.getItem('cartHistory')
+    let parsedObject = JSON.parse(history)
+    if(history){
+        cartHistory = parsedObject
+        console.log("init cart",cartHistory)
+        renderCart(cartHistory[cartHistory.length-1])
+    }
+}
+
+fetchHistory()
+
 
 // observer
 
@@ -183,9 +201,17 @@ class Cart{
 
 
 // console.log(productList)
+let history = localStorage.getItem('cartHistory')
+let parsedObject = JSON.parse(history)
 
 let cartInstance = new Cart(product,cart)
 cartHistory.push(cartInstance)
+
+if(!parsedObject){
+    console.log("storing initial value")
+    saveToStorage()
+}
+
 console.log("first:",cartHistory)
 
 cartInstance.addObserver(display)
@@ -212,6 +238,7 @@ product.forEach((item)=>{
 
         let cartInstance2 = cartInstance.addToCart(item)
         cartHistory.push(cartInstance2)
+        saveToStorage()
 
         renderCart(cartInstance2)
         cartInstance2.getTotal()
@@ -287,6 +314,7 @@ function renderCart(cartObject){
 
             cartInstance = cartObject.removeFromCart(cartItem.productId)
             cartHistory.push(cartInstance)
+            saveToStorage()
             renderCart(cartInstance)
             console.log('going to call newcart.gettotal() with cart:',cartInstance.cart)
             cartInstance.getTotal()
@@ -334,15 +362,15 @@ function renderCart(cartObject){
             cartObject.getTotal()
         })
         li.appendChild(cancelButton)
-        
         cartList.appendChild(li)
-    })
-    cartObject.getTotal()
+    })    
 }
 
- let i = cartHistory.length;
+let i = cartHistory.length;
 document.querySelector(".undo-button").addEventListener('click',()=>{
     console.log("cart?",cartHistory)
     console.log("cart history:",cartHistory.length)
-    renderCart(cartHistory[i--])
+    renderCart(cartHistory[cartHistory.length - 1])
+     cartHistory[cartHistory.length -1].getTotal()
+    cartHistory.pop()
 })
