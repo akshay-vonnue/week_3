@@ -1,0 +1,50 @@
+.default-city-weather{
+    border: 1px dotted black;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.city-search{
+    display: flex;
+}
+
+.city-search input{
+    flex: 1;
+}
+
+.error-message{
+    color: red;
+    display: none;
+}
+
+.error-display{
+    display: block;
+}
+
+.details{
+    min-width: 10px;
+    padding: 10px;
+}
+
+.shimmer {
+    padding: 10px;
+    background-color: red;
+	background: linear-gradient(
+		60deg,
+		#f1ecec 30%,
+		#DCDCDC 50%,
+		white 70%
+	);
+	background-size: 400%;
+	animation: shimmer 1.5s infinite linear alternate;
+}
+
+@keyframes shimmer{
+    0%{
+        background-position: 100% 100%;
+    }
+    100%{
+        background-position: 0 0;
+    }
+}

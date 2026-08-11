@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather</title>
+    <link rel="stylesheet" href="./weather.css" />
+    <script defer src="./weather.js"></script>
+  </head>
+  <body>
+    <div class="city-search">
+      <input type="text" class="city-input" />
+      <button class="city-search-button">search</button>
+    </div>
+    <div class="default-city-weather">
+      <h1 class="city"></h1>
+      <div>
+        <div class="temperature shimmer details"></div>
+        <div class="weather-code shimmer details"></div>
+        <div class="wind-speed shimmer details"></div>
+      </div>
+    </div>
+    <div class="error-message">error fetching weather details</div>
+  </body>
+</html>
