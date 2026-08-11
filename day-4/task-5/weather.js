@@ -98,7 +98,7 @@ async function searchCityWeather(city) {
         // console.log(cityDetails.results[0].name)
         fetchWeather(`https://api.open-meteo.com/v1/forecast?latitude=${cityDetails.results[0].latitude}&longitude=${cityDetails.results[0].longitude}&hourly=temperature_2m&current=temperature_2m,weather_code,wind_speed_10m`,city)
     } catch (error) {
-        
+        console.log("something went wrong")
     }
 }
 
