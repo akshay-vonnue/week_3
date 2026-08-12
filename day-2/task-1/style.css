@@ -1,0 +1,18 @@
+form{
+    padding: 1rem;
+    background-color: red;
+    border: 2px solid black;
+    margin: 4rem;
+}
+
+div{
+    background-color: green;
+    border: 1px solid black;
+    padding: 1rem;
+}
+
+p{  
+    background-color: yellowgreen;
+    padding: 1rem;
+    border:1px solid black;
+}

@@ -1,0 +1,82 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+
+header{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    top: 0;
+    position: sticky;
+    background-color: rgb(255, 255, 255);
+}
+
+.nav {
+    display: flex;
+    flex:1;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.nav-container-links{
+    background-color: antiquewhite;
+}
+
+nav a {
+    text-decoration: none;
+    color:dodgerblue;
+}
+
+nav a:hover{
+    font-size: 2rem;
+    color: rgb(1, 82, 163);
+}
+
+.login-button:focus-visible{
+    background: rgb(111, 38, 228);
+    color: rgb(212, 199, 199);
+}
+
+.signup-button:focus-visible{
+    background-color: white;
+    color: rgb(111, 38, 228);
+}
+
+
+.login-button{
+    background: rgb(212, 199, 199);
+    color: rgb(111, 38, 228);
+    border: none;
+    border-radius: 2 rem;
+    padding: 8px;
+}
+
+.signup-button{
+    background: rgb(111, 38, 228);
+    color: white;
+    border: none;
+    border-radius: 2 rem;
+    padding: 8px;
+}
+
+.header{
+    background-color: red;
+    height: 50vh;
+    align-items: start;
+    justify-content: baseline;
+}
+
+@media (width<=768px){
+    .nav{
+        display: none;
+    }
+    .hamburgerMenuButton{
+        background-color: red;
+        display:block;
+    }
+    .nav-buttons{
+        display: none;
+    }
+}

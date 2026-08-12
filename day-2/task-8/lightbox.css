@@ -1,0 +1,43 @@
+*{
+    text-align: center;
+}
+
+.image-row{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.image-row img{
+    width: 22vw;
+    flex: 1;
+}
+
+.overlay{
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(15px);
+    display: none;
+}
+
+.overlay-container{
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navigation-icon{
+    font-size: 8rem;
+    cursor: pointer;
+}
+
+.close-icon{
+    font-size: 4rem;
+    cursor: pointer;
+    text-align: end;
+}
+
+.no-scroll{
+    position: fixed;
+}
