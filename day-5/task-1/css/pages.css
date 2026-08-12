@@ -1,0 +1,123 @@
+/* about page */
+.about-main{
+    text-align: center;
+    min-height: min-content;
+}
+
+.phone-link{
+    color: white;
+}
+
+.scroll-progress{
+    --progress:0;
+    height: 6px;
+    background-color: rgb(84, 167, 7);
+    width: var(--progress);
+}
+
+.back-to-top-button{
+    display: none;
+    margin-bottom:1rem;
+    position: fixed;
+    right: 2em;
+    bottom: 10em;
+    border: 0.5px solid yellowgreen;
+}
+
+/* service */
+
+.search-service{
+    display: flex;
+}
+
+.highlight{
+    background-color: aqua;
+}
+
+.filter-hide{
+    display: none;
+}
+
+.no-match-service-template{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.no-result-found{
+    display: none;
+}
+
+.no-result-found-decoration{
+    color: white;
+    text-align: center;
+}
+
+/* service accordion */
+
+.accordion-section{
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+
+.detail{
+    overflow: hidden;
+    max-height: 0px;
+    transition: max-height 1s linear ;
+}
+
+.accordion{
+    background-color: var(--secondary-color);
+    margin: 2rem;
+}
+
+.expand-accordion{
+    max-height: 100px;
+}
+
+/* gallery */
+
+*{
+    text-align: center;
+}
+
+.image-row{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.image-row img{
+    width: 22vw;
+    flex: 1;
+}
+
+.overlay{
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(15px);
+    display: none;
+}
+
+.overlay-container-gallery{
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navigation-icon{
+    font-size: 8rem;
+    cursor: pointer;
+}
+
+.close-icon{
+    font-size: 4rem;
+    cursor: pointer;
+    text-align: end;
+}
+
+.no-scroll{
+    position: fixed;
+}
