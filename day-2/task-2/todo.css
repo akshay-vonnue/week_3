@@ -1,0 +1,25 @@
+.list-container{
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin: 2rem;
+    background-color: cornflowerblue;
+    padding:1rem;
+}
+
+li{
+    list-style: none;
+}
+
+.strike-through{
+    text-decoration: line-through;
+}
+
+.add-button{
+    display: flex;
+    justify-content: center;
+    background-color: rgb(0, 132, 255);
+    padding: 1rem;
+    font-size: 1rem;
+    margin: 2rem;
+}

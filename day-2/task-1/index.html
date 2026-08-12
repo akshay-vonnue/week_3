@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bubbling,capturing & stop propogation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <form id="form">
+            FORM
+            <div id="div">DIV
+                <p id="p">P</p>
+            </div>
+        </form>
+
+        <form>
+            <p>
+                <label for="name">name</label>
+                <input type="text" id="name">
+                <button type="submit" id="submitButton">submit</button>
+                <a href="" id="clickLink">click for more info</a>
+            </p>
+        </form>
+    </main>
+    <script src="./script.js"></script>
+</body>
+</html>
