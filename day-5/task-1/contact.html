@@ -22,6 +22,11 @@
     />
     <link rel="stylesheet" href="./css/main.css" />
     <script type="module" src="./js/main.js"></script>
+    <script type="module">
+      import { FormValidatorFeature } from "./js/components/formValidator.js"
+
+      FormValidatorFeature()
+    </script>
   </head>
   <body>
     <header>
@@ -31,7 +36,7 @@
         <a href="contact.html">Contact</a>
         <a href="services.html">Services</a>
         <a href="team.html">Team</a>
-        <a href="gallery.html">Gallery</a>
+        <a href="gallery.htservice-formml">Gallery</a>
       </nav>
       <nav class="mobile-nav">
         <div class="hamburger-menu-button">
@@ -55,7 +60,7 @@
       <div class="overlay-container"></div>
       <h1>Contact</h1>
       <div class="form-wrapper">
-        <form action="index.html">
+        <form class="service-form">
           <div class="input-wrapper">
             <input
               type="text"
@@ -63,8 +68,10 @@
               class="input-field"
               placeholder=" "
               required
+              name="name"
             />
             <label for="name" class="input-label">name</label>
+            <span class="name error-span"></span>
           </div>
           <div class="input-wrapper">
             <input
@@ -73,8 +80,10 @@
               class="input-field"
               placeholder=" "
               required
+              name="email"
             />
             <label for="email" class="input-label">email</label>
+            <span class="email error-span"></span>
           </div>
           <div class="input-wrapper">
             <input
@@ -83,11 +92,13 @@
               class="input-field"
               placeholder=" "
               required
+              name="phone"
             />
             <label for="email" class="input-label">phone</label>
+            <span class="phone error-span"></span>
           </div>
           <div class="input-wrapper">
-            <select name="department" id="department">
+            <select  id="department">
               <option value="">--select department--</option>
               <option value="">Engineering Department</option>
               <option value="">Space Division</option>
@@ -106,15 +117,20 @@
               placeholder=" "
               required
             ></textarea>
+            <span class="messages error-span"></span>
             <label for="messages" class="textarea-label">messages</label>
           </div>
           <p>
             <label for="newsletter">Do you want to receive newsletter ?</label>
             <input type="checkbox" id="newsletter" />
           </p>
-          <button type="submit">submit</button>
+          <button type="submit" class="submit-button">submit</button>
         </form>
       </div>
+
+      <section class="toast-section">
+        <output class="gui-toast" role="status">Success</output>
+      </section>
 
       <div class="map">
         <label>where are we?<br /></label>

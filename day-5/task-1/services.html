@@ -26,8 +26,12 @@
     <script type="module" src="./js/main.js"></script>
     <script type="module">
       import { backToTopButton } from "./js/components/scroll.js";
+      import {searchFilter} from './js/components/searchFilter.js';
+      
       backToTopButton()
-    </script>
+      searchFilter()
+      
+      </script>
   </head>
   <link rel="stylesheet" href="./css/main.css" />
   <body>
@@ -231,10 +235,12 @@
         <h2>Do you have a project for us???</h2>
         <form>
           <label for="name">Name</label>
-          <input type="text" id="name" />
+          <input class="contact-input" type="text" id="name" />
           <label for="email">Email</label>
-          <input type="email" id="name" />
-          <button type="submit">Submit</button>
+          <input class="contact-input" type="email" id="email" />
+          <label for="message">message</label>
+          <input class="contact-input" type="text" id="message">
+          <button type="submit" class="submit-button">Submit</button>
         </form>
       </div>
     </main>

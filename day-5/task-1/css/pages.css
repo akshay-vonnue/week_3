@@ -28,6 +28,7 @@
 
 .search-service{
     display: flex;
+    justify-content: start;
 }
 
 .highlight{
@@ -120,4 +121,34 @@
 
 .no-scroll{
     position: fixed;
+}
+
+/* contact page */
+
+main{
+    overflow: hidden;
+}
+
+.error-span{
+    color: red;
+    display: flex;
+}
+
+.toast-section{
+    display: flex;
+    justify-content: end;
+    margin-right: 5rem;
+    position: fixed;
+    top: 70px;
+    left: 50px;
+}
+
+.gui-toast{
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    background-color: green;
+    color: white;
+    animation: 1s ease-in-out;
+    display: none;
 }
