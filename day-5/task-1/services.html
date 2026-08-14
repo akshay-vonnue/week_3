@@ -27,9 +27,11 @@
     <script type="module">
       import { backToTopButton } from "./js/components/scroll.js";
       import {searchFilter} from './js/components/searchFilter.js';
+      import {searchPost} from './js/components/searchPost.js'
       
       backToTopButton()
       searchFilter()
+      searchPost()
       
       </script>
   </head>
@@ -231,6 +233,21 @@
 
       <button class="back-to-top-button">back to top</button>
 
+      <section class="posts-section">
+        <input type="search" class="post-search">
+        <select name="category" id="" class="category">
+          <option value="engineering">engineering</option>
+          <option value="finance">finance</option>
+          <option value="marketing">marketing</option>
+        </select>
+        
+        <div class="posts-display-section">
+          <div class="posts-skeleton shimmer">
+
+          </div>
+        </div>
+      </section>
+
       <div class="calltoaction">
         <h2>Do you have a project for us???</h2>
         <form>
@@ -243,6 +260,7 @@
           <button type="submit" class="submit-button">Submit</button>
         </form>
       </div>
+      
     </main>
     <footer>
       <small>&copy; 2026 ECORP, LLC All Rights Reserved.</small>

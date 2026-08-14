@@ -152,3 +152,65 @@ main{
     animation: 1s ease-in-out;
     display: none;
 }
+
+/* service posts */
+
+.posts-section input{
+    width: 25%;
+    margin: 2rem;
+}
+
+.post{
+    border: 1px dotted black;
+}
+
+.post-hide{
+    display: none;
+}
+
+.posts-display-section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.posts-skeleton{
+    margin: 1rem;
+    border-radius: 1rem;
+    width: 60%;
+    background-color: red;
+    height: 20px;
+    background: linear-gradient(
+        60deg,rgb(3, 60, 19) 0%, 
+        rgb(51, 106, 74) 50%, 
+        rgb(16, 60, 2) 100%)
+    ;
+}
+
+/* home screen recent post */
+
+.recent-post-section{
+    margin-bottom: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem;
+}
+
+.recent-post{
+    background: linear-gradient(
+        60deg,rgb(3, 60, 19) 0%, 
+        rgb(5, 65, 30) 50%, 
+        rgb(16, 60, 2) 100%)
+    ;
+    color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.last-post{
+    display: flex;
+    grid-column: span 2;
+    justify-content: center;
+    margin-bottom: 12rem;
+}

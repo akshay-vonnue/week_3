@@ -1,75 +1,23 @@
-// let timer;
-// let heading;
-// let p = document.createElement('p')
-// p.innerText = "NO match found"
+export async function fetchJSON(url){
 
-// let searchInputField = document.getElementById("search-service");
-// let items = document.querySelectorAll(".service-item")
+    try {
 
-// let url = new URL(window.location.href)
+        let response = await fetch(url)
+        let data = await response.json()
+        return data;
 
-// if(url.searchParams.size !== 0){
-//     console.log("parameter present")
-//     let value = url.searchParams.get("search");
-//     console.log(value)
-//     renderFromUrl(value)
-// }
+    } catch (error) {
+        console.log('something went wrong while fetching...')
+    }
+}
 
-// window.addEventListener('popstate',()=>{
-//     console.log(window.location.search)
-//     searchInputField.value = window.location.search.substring(window.location.search.indexOf('=')+1).replace("+"," ")
-//     renderFromUrl(searchInputField.value)
-// })
+let timer;
 
+export function debounce(fn,time){
+    console.log("debounce called")
 
-// document.getElementById("search-service").addEventListener('input',(e)=>{
-//     let count = 0;
-//     clearTimeout(timer)
-    
-//     timer = setTimeout(() => {
+    clearTimeout(timer)
 
-//         console.log(url)
-//         if(e.target.value){
-//             url.searchParams.set("search",e.target.value)
-//         }else{
-//             url.searchParams.delete("search")
-//         }
-//         window.history.pushState({}, '',url)
-//         console.log(window.history)
-        
-//         let items = document.querySelectorAll(".service-item")
+    timer = setTimeout(fn,time) 
 
-//         renderFromUrl(e.target.value)
-
-//         const filteredCount = document.querySelectorAll(".filter-hide").length 
-//         if(filteredCount == items.length){
-//             document.querySelector("#no-result-found").classList.remove('no-result-found')
-//         }else{
-//             document.querySelector("#no-result-found").classList.add('no-result-found')
-//         }
-//     }, 300);
-// })
-
-
-// function renderFromUrl(value){
-//     searchInputField.value = value;
-
-//     items.forEach(item => {
-
-//         heading = item.querySelector("h2");
-//         let headingVal = heading.innerText
-
-//         let index = headingVal.toLowerCase().indexOf(value.toLowerCase())
-//         console.log(index)
-//         if(index>=0){
-//             const match = headingVal.substring(index , index + value.length)
-//             console.log(match)
-//             heading.innerHTML = headingVal.replace(match,`<span class="highlight">${match}</span>`);
-//         }
-//         if(index == -1){
-//             item.classList.add('filter-hide')
-//         }else{
-//             item.classList.remove('filter-hide')
-//         }            
-//     })
-// }
+}

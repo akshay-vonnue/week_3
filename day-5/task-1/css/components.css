@@ -30,7 +30,7 @@ button:focus-visible{
     gap: 1rem;
     padding: 1rem;
     border: 1px solid black;
-    border-radius: 2rem;
+    border-radius: 1rem;
     color: var(--color-accent);
     background-color: var(--primary-color);
 }

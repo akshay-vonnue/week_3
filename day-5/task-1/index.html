@@ -30,9 +30,17 @@
     <script type="module" src="./js/components/nav.js"></script> -->
     <script type="module" src="./js/main.js"></script>
     <script type="module">
-      import { backToTopButton,ScrollAnimation } from "./js/components/scroll.js";
-      backToTopButton()
-      ScrollAnimation()
+      import {
+        backToTopButton,
+        ScrollAnimation,
+      } from "./js/components/scroll.js";
+      import {
+        recentPost
+      } from './js/components/recentPost.js'
+
+      backToTopButton();
+      ScrollAnimation();
+      recentPost();
     </script>
   </head>
   <body>
@@ -137,6 +145,34 @@
         </div>
 
         <button class="back-to-top-button">back to top</button>
+      </div>
+
+      <h3>recent posts</h3>
+      <div class="recent-post-section">
+
+        <div class="recent-post shimmer"></div>
+        <div class="recent-post shimmer"></div>
+        <div class="recent-post shimmer"></div>
+
+        <!-- 
+
+        <div class="recent-post">
+          <div>
+            sunt aut facere repellat provident occaecati excepturi optio
+            reprehenderit
+          </div>
+          <div>skjdhfshkdhshkjs</div>
+        </div>
+
+        <div class="last-post">
+          <div class="recent-post">
+            <div>
+              sunt aut facere repellat provident occaecati excepturi optio
+              reprehenderit
+            </div>
+            <div>skjdhfshkdhshkjs</div>
+          </div>
+        </div> -->
       </div>
     </main>
     <footer>

@@ -61,3 +61,23 @@ a:focus-visible{
     transform: translateX(0px);
     opacity: 1;
 }
+
+.shimmer{
+	background: linear-gradient(
+		to right,
+		#e6e6e6 5%,
+		#cccccc 25%,
+		#e6e6e6 35%
+	);
+	background-size: 1000px 100%;
+	animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+    0%{
+        background-position: -1000px 0;
+    }
+    100%{
+        background-position: 1000px 0;
+    }
+}
