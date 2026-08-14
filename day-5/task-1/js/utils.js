@@ -7,7 +7,7 @@ export async function fetchJSON(url){
         return data;
 
     } catch (error) {
-        console.log('something went wrong while fetching...')
+        console.log('something went wrong while fetching...',error)
     }
 }
 

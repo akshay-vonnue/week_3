@@ -130,7 +130,7 @@
 
       <h2 id="comparisontable">Comparison table</h2>
       <div class="table-wrapper">
-        <table aria-labelledby="comparisontable" border="">
+        <table aria-labelledby="comparisontable" border="" tabindex="0">
           <caption>
             comparison table for our services
           </caption>
@@ -234,13 +234,15 @@
       <button class="back-to-top-button">back to top</button>
 
       <section class="posts-section">
-        <input type="search" class="post-search">
-        <select name="category" id="" class="category">
-          <option value="engineering">engineering</option>
-          <option value="finance">finance</option>
-          <option value="marketing">marketing</option>
+        <label for="search">search</label>
+        <input type="search" id="search" class="post-search">
+        <label for="category">category</label>
+        <select name="category" id="category" class="category">
+          <option name="engineering" value="engineering">engineering</option>
+          <option name="finance" value="finance">finance</option>
+          <option name="marketing" value="marketing">marketing</option>
         </select>
-        
+
         <div class="posts-display-section">
           <div class="posts-skeleton shimmer">
 

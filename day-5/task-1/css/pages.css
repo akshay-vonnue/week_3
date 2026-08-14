@@ -69,6 +69,7 @@
 }
 
 .accordion{
+    color: white;
     background-color: var(--secondary-color);
     margin: 2rem;
 }

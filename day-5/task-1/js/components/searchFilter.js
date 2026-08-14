@@ -30,7 +30,6 @@ export function searchFilter(){
 
 
     document.getElementById("search-service").addEventListener('input',(e)=>{
-        let count = 0;
         clearTimeout(timer)
 
         timer = setTimeout(() => {

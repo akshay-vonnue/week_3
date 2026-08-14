@@ -5,7 +5,6 @@ export async function searchPost(){
     console.log("searchPost loaded")
 
     let url = `https://jsonplaceholder.typicode.com/posts`;
-    let postsection = document.querySelector(".posts-section");
     let posts = await fetchJSON(url)
     let postDisplaySection = document.querySelector('.posts-display-section');
     let shimmer = document.createElement("div")

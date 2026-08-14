@@ -25,7 +25,7 @@ export function ScrollAnimation(){
         cardsObserver.observe(card)
     })
     
-    function scrollBarAnimation(timestamp){
+    function scrollBarAnimation(){
         const progress = (window.scrollY / document.body.scrollHeight) * 100;
         document.querySelector('.scroll-progress').style.width = ("--progress",`${progress*2}%`);
     }

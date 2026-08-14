@@ -29,8 +29,7 @@ export class FormValidator{
                     }
                     break;
                 case 'pattern':
-                    let regex = new RegExp(value)
-                    if(!inputValue.match(regex)){
+                    if(!inputValue.match(new RegExp(value))){
                         console.log("pattern invalid",value,inputValue)
                         this.showErrorMessage(input,`Error:invalid format`)
                         return

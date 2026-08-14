@@ -48,7 +48,7 @@ export async function recentPost(){
         refetchPostsButton.innerText = "retry"
         recentPostSection.appendChild(refetchPostsButton)
 
-        refetchPostsButton.addEventListener('click',(e)=>{
+        refetchPostsButton.addEventListener('click',()=>{
             recentPost()
 
             recentPostSection.removeChild(refetchPostsButton)
