@@ -287,7 +287,7 @@ document.querySelector(".done-delete").addEventListener('click',(e)=>{
 //                 let todoItem = todoList.find((todoItem) =>todoItem.id === Number(item.id));
 //                 console.log(todoItem)
 //                 progressList.push(todoItem)
-//                 todoList.splice(todoList.indexOf(todoItem),1)
+//                 todoList.splice(progressList.indexOf(todoItem),1)
 
 //                 renderColumn(todoList,todoRenderer)
 //                 renderColumn(progressList,inProgressRenderer)
